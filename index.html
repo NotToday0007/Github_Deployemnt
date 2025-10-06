@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rifat — My First GitHub Page</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0f1724;        /* deep navy background */
+      --card: #0b1220;      /* slightly lighter */
+      --muted: #9aa6bf;     /* softer text */
+      --accent: #6ee7b7;    /* minty accent */
+      --accent-2: #60a5fa;  /* soft blue */
+      --glass: rgba(255,255,255,0.04);
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #071026 0%, #0f1724 100%);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container{
+      max-width: 980px;
+      margin: 40px auto;
+      padding: 28px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    header h1{
+      margin: 0 0 6px 0;
+      font-size: clamp(20px, 3vw, 28px);
+      letter-spacing: -0.5px;
+    }
+
+    header p.lead{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .intro{
+      margin-top: 18px;
+      line-height: 1.6;
+      color: #cfe6ff;
+    }
+
+    .buttons{
+      margin-top: 18px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color:#032026;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:600;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:none;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(96,165,250,0.12);
+    }
+
+    .ghost{
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.04);
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      cursor:pointer;
+    }
+
+    .meta{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      border-radius: 12px;
+      padding:16px;
+      border: 1px solid rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-size:14px;
+    }
+
+    .avatar{
+      width:72px;
+      height:72px;
+      border-radius:14px;
+      background: linear-gradient(180deg,var(--accent),var(--accent-2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#002228;
+      font-weight:700;
+      font-size:20px;
+      box-shadow:0 8px 20px rgba(96,165,250,0.08);
+    }
+
+    ul.info {
+      margin:12px 0 0 0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:10px;
+    }
+
+    ul.info li{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
+      padding:8px;
+      border-radius:8px;
+      background: rgba(255,255,255,0.01);
+    }
+
+    .footnote{
+      margin-top:18px;
+      color: var(--muted);
+      font-size:13px;
+    }
+
+    .hero-img{
+      width:100%;
+      height:150px;
+      border-radius:10px;
+      background: linear-gradient(135deg, rgba(110,231,183,0.09), rgba(96,165,250,0.06));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--accent);
+      font-weight:700;
+      font-size:18px;
+      border:1px dashed rgba(255,255,255,0.03);
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .card{ grid-template-columns: 1fr; }
+      .container{ padding:18px; }
+      .hero-img{ height:120px; }
+    }
+
+    /* small decorative footer */
+    .bottom{
+      margin-top:18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:var(--muted);
+      font-size:13px;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    /* subtle glow on hover for buttons */
+    .btn:hover{ transform:translateY(-3px); transition: transform 150ms ease; }
+    .ghost:hover{ transform:translateY(-3px); transition: transform 150ms ease; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" role="main">
+      <div>
+        <header>
+          <h1>Hello — I’m <span style="color:var(--accent);">Rifat</span> 😄</h1>
+          <p class="lead">Software QA Engineer in training — learning deployments & sharing small projects.</p>
+        </header>
+
+        <p class="intro">
+          This is my first nice GitHub Page. I built it simple and clean so anyone can read it on phone or laptop.
+          The design keeps things minimal — a warm hero, clear call-to-action buttons, and quick info about me.
+        </p>
+
+        <div class="buttons">
+          <a class="btn" href="#about" title="About me">About me</a>
+          <a class="ghost" href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+          <a class="ghost" href="#projects">Projects</a>
+        </div>
+
+        <section id="projects" style="margin-top:20px;">
+          <h3 style="margin:0 0 10px 0;">Projects</h3>
+          <div style="display:grid;gap:10px;">
+            <div style="padding:12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02);">
+              <strong>My First GitHub Page</strong>
+              <div style="color:var(--muted);font-size:13px;margin-top:6px;">A simple portfolio / landing page — deployed on GitHub Pages.</div>
+            </div>
+
+            <div style="padding:12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02);">
+              <strong>React Practice App</strong>
+              <div style="color:var(--muted);font-size:13px;margin-top:6px;">Learning deployment to Netlify and GitHub Actions.</div>
+            </div>
+          </div>
+        </section>
+
+        <p class="footnote">
+          Want me to add a contact form, theme toggle, or nicer animations? Tell me which and I’ll add it — step-by-step.
+        </p>
+      </div>
+
+      <aside class="meta" aria-labelledby="profile">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="avatar">R</div>
+          <div style="flex:1;">
+            <div style="font-weight:600;color:#e8f9f1;">Rifat</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:4px;">Software QA Engineer • Bangladesh</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="hero-img">Your project screenshot here</div>
+        </div>
+
+        <ul class="info" style="margin-top:12px;">
+          <li><span>Experience</span><strong style="color:var(--accent);">Junior → Mid</strong></li>
+          <li><span>Focus</span><span style="color:var(--muted)">SQA, deployment basics</span></li>
+          <li><span>Contact</span><span style="color:var(--muted)">your-email@example.com</span></li>
+        </ul>
+
+        <div style="margin-top:14px;display:flex;gap:8px;">
+          <a class="ghost" href="#projects">See projects</a>
+          <a class="btn" href="#contact" style="margin-left:auto;">Hire / Contact</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="bottom">
+      <div>Made by Rifat</div>
+      <div>Built for learning • Mobile-friendly</div>
+    </div>
+  </div>
+</body>
+</html>
